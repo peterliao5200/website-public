@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>財報急診室 AI｜中小企業 30 秒經營診斷</title>
+  <!-- 字型：有網路時載入 Noto Sans TC，離線時退回系統的正黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- 樣式已預先編譯內嵌（Tailwind），不需連網 -->
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-bottom-24{bottom:-6rem}.-left-24{left:-6rem}.-right-24{right:-6rem}.-top-24{top:-6rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.right-4{right:1rem}.top-0{top:0}.top-1\/2{top:50%}.top-4{top:1rem}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mt-2{margin-top:-.5rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-7{margin-top:1.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-60{height:15rem}.h-72{height:18rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:.5rem}.w-20{width:5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-72{width:18rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-xl{border-top-left-radius:.75rem;border-top-right-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-amber-400\/40{border-color:rgba(251,191,36,.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/50{background-color:rgba(239,246,255,.5)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-blue-600\/30{background-color:rgba(37,99,235,.3)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-300{--tw-bg-opacity:1;background-color:rgb(252 165 165/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200\/70{background-color:rgba(226,232,240,.7)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800\/80{background-color:rgba(30,41,59,.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-950\/60{background-color:rgba(2,6,23,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-yellow-300{--tw-gradient-to:#fde047 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-amber-500\/25{--tw-shadow-color:rgba(245,158,11,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-blue-600\/25{--tw-shadow-color:rgba(37,99,235,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-200\/60{--tw-shadow-color:rgba(226,232,240,.6);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur-3xl{--tw-blur:blur(64px)}.blur-3xl,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-blue-500:hover{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.hover\:border-slate-900:hover{--tw-border-opacity:1;border-color:rgb(15 23 42/var(--tw-border-opacity,1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.hover\:bg-blue-50\/40:hover{background-color:rgba(239,246,255,.4)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.hover\:text-blue-800:hover{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.hover\:text-emerald-600:hover{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.hover\:text-emerald-950:hover{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.focus\:border-blue-600:focus{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.focus\:ring-4:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-blue-600\/10:focus{--tw-ring-color:rgba(37,99,235,.1)}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.98\]:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}.disabled\:opacity-60:disabled{opacity:.6}.group:hover .group-hover\:text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:w-80{width:20rem}.sm\:w-auto{width:auto}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:inline{display:inline}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  </style>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .tab-active { background-color: #0f172a; color: #ffffff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15); }
+    .tab-inactive { background-color: #f1f5f9; color: #475569; }
+    .tab-inactive:hover { background-color: #e2e8f0; }
+    .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .bar { transition: height 0.6s ease; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Brand Bar -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white font-bold shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <span class="font-bold text-slate-900 tracking-tight text-lg">財報急診室 <span class="text-blue-600">AI</span></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="dachan-1210-2025.html" class="hidden md:inline text-sm font-semibold text-slate-600 hover:text-blue-600 transition">📑 上市公司實例</a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          前 <span class="nav-target font-bold">30</span> 名早鳥價
+        </span>
+        <button onclick="openModal()" class="text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg transition shadow-sm">
+          預約早鳥 NT$490
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 1. Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-semibold mb-4 shadow-sm">
+        <span>🚀</span>
+        <span>Build in Public 測試版 · 30 秒搞定經營檢討</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+        財報急診室 AI
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        不用懂會計科目，輸入 4 個本月關鍵數字（或直接匯入 CSV 報表），<br class="hidden sm:inline" />
+        立刻抓出<strong class="text-slate-900 font-bold border-b-2 border-amber-400">「有賺錢卻沒現金」</strong>的隱形漏洞
+      </p>
+    </section>
+
+    <!-- 1b. Case Study Link -->
+    <a href="dachan-1210-2025.html"
+      class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm transition">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl leading-none">📑</span>
+        <div>
+          <p class="text-xs font-bold text-blue-600 mb-0.5">上市公司實例</p>
+          <p class="font-bold text-slate-900">大成長城（1210）2025 年財報健檢</p>
+          <p class="text-sm text-slate-500 mt-0.5">營收破千億、淨利只小跌，但擴廠的錢靠短期借款在撐，看工具框架怎麼讀一家大公司。</p>
+        </div>
+      </div>
+      <span class="shrink-0 text-sm font-semibold text-blue-600 group-hover:text-blue-800">看完整分析 →</span>
+    </a>
+
+    <!-- 2. Input Card with Mode Tabs -->
+    <section class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200 overflow-hidden mb-10">
+      <!-- Tabs Header -->
+      <div class="p-4 sm:p-5 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/70 w-full sm:w-auto">
+          <button id="tab-manual" onclick="switchTab('manual')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-active">
+            ✍️ 快速手動輸入
+          </button>
+          <button id="tab-csv" onclick="switchTab('csv')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-inactive">
+            📄 上傳 CSV 試算表
+          </button>
+        </div>
+
+        <!-- Quick Presets (Only visible in Manual Mode) -->
+        <div id="preset-buttons" class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">一鍵帶入範例：</span>
+          <button onclick="loadPreset('manufacturing')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-blue-500 hover:text-blue-600 font-medium transition shadow-sm">
+            🏭 製造業（現金吃緊）
+          </button>
+          <button onclick="loadPreset('fb')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-emerald-500 hover:text-emerald-600 font-medium transition shadow-sm">
+            🍽️ 餐飲業（周轉健康）
+          </button>
+          <button onclick="loadPreset('tsmc')" title="台積電 2025 Q3 合併財報，營收與淨利為單季除以 3 的月平均" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-violet-500 hover:text-violet-600 font-medium transition shadow-sm">
+            💎 台積電（2025 Q3 月均）
+          </button>
+          <button onclick="loadPreset('weichuan')" title="味全（1201）2025 全年合併財報，營收與淨利為全年除以 12 的月平均" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-rose-500 hover:text-rose-600 font-medium transition shadow-sm">
+            🥛 味全（2025 全年月均）
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Industry (shared by both modes) -->
+        <div class="mb-6">
+          <label for="input-industry" class="block text-sm font-bold text-slate-700 mb-2">
+            公司產業 <span class="text-slate-400 font-normal">（不同產業的正常收款與庫存天數不同）</span>
+          </label>
+          <select id="input-industry"
+            class="w-full sm:w-80 px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-base font-semibold text-slate-900 bg-white transition">
+            <option value="manufacturing" selected>製造業 / 加工廠</option>
+            <option value="wholesale">批發 / 零售 / 電商</option>
+            <option value="fb">餐飲 / 中央廚房</option>
+            <option value="construction">營造 / 室內裝修工程</option>
+            <option value="service">專業服務 / 顧問 / 行銷</option>
+            <option value="other">其他中小企業</option>
+          </select>
+        </div>
+
+        <!-- Mode A: Manual Input -->
+        <div id="panel-manual">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="input-rev" class="block text-sm font-bold text-slate-700 mb-2">
+                本月營業收入 <span class="text-slate-400 font-normal">(萬元)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-rev" value="500" min="1" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：500" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-profit" class="block text-sm font-bold text-slate-700 mb-2">
+                本月帳面淨利 <span class="text-slate-400 font-normal">(萬元，虧損請填負數)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-profit" value="32" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：32" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-ar" class="block text-sm font-bold text-slate-700 mb-2">
+                期末應收帳款 <span class="text-slate-400 font-normal">(萬元)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-ar" value="1600" min="0" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：1600" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-inv" class="block text-sm font-bold text-slate-700 mb-2">
+                期末庫存金額 <span class="text-slate-400 font-normal">(萬元)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-inv" value="1700" min="0" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：1700" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: CSV Upload -->
+        <div id="panel-csv" class="hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <p class="text-sm text-slate-600">
+              標題列需含：<code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 text-xs">營業收入, 帳面淨利, 應收帳款, 庫存金額</code>（單位：萬元，欄位順序不限，可含千分位）
+            </p>
+            <button onclick="downloadSampleCSV()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-800 transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              下載標準範例 CSV 範本
+            </button>
+          </div>
+
+          <div id="drop-zone"
+            class="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/40 rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition">
+            <input type="file" id="csv-file-input" accept=".csv" class="hidden" />
+            <div class="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center mx-auto mb-3 text-blue-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <p class="font-semibold text-slate-800 mb-1">點擊選擇 CSV 檔案，或將檔案拖放至此</p>
+            <p class="text-xs text-slate-500">資料僅在您的瀏覽器本地運算，絕不上傳至伺服器，保障財報隱私（支援 Excel 另存的 UTF-8 或 Big5 編碼）</p>
+          </div>
+
+          <div id="csv-status" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">✅</span>
+              <span id="csv-status-text" class="font-medium">成功解析檔案</span>
+            </div>
+            <button onclick="resetCSV()" class="text-xs underline hover:text-emerald-950 font-semibold shrink-0">重新上傳</button>
+          </div>
+          <div id="csv-error" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <button onclick="runDiagnosis()" class="w-full mt-7 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 rounded-xl shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
+          <span>開始財務診斷</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Diagnosis Results Section -->
+    <section id="result-section" class="hidden space-y-6 mb-12 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900">📊 經營診斷報告</h2>
+          <p id="result-subtitle" class="text-sm text-slate-500 mt-0.5">依您輸入的本月關鍵指標與產業參考門檻即時運算</p>
+        </div>
+        <button onclick="copySummary()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-slate-900 text-slate-800 font-semibold text-sm shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          複製給老闆／銀行看的摘要
+        </button>
+      </div>
+
+      <!-- KPI Cards Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">淨利率</p>
+          <p id="kpi-margin" class="text-2xl sm:text-3xl font-black text-slate-900">0%</p>
+          <p id="kpi-margin-badge" class="text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md">-</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">應收收款天數</p>
+          <p id="kpi-dso" class="text-2xl sm:text-3xl font-black text-slate-900">0 天</p>
+          <p id="kpi-dso-badge" class="text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md">-</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">庫存週轉天數</p>
+          <p id="kpi-dio" class="text-2xl sm:text-3xl font-black text-slate-900">0 天</p>
+          <p id="kpi-dio-badge" class="text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md">-</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">現金積壓總額</p>
+          <p id="kpi-trap" class="text-2xl sm:text-3xl font-black text-slate-900">0 萬</p>
+          <p id="kpi-trap-badge" class="text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md">-</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 -mt-2">
+        天數以「期末餘額 ÷ 本月營收 × 30 天」估算；庫存天數正式算法應以銷貨成本為分母，此處以營收估算會略為偏低。門檻為一般產業參考值，請依公司實際帳期調整判讀。
+      </p>
+
+      <!-- Chart + Traffic Light Report -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <!-- Chart Container (pure HTML bars, no external library) -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">帳面獲利 vs. 鎖住現金</h3>
+            <p class="text-xs text-slate-500 mb-4">單位：萬元（新台幣）</p>
+          </div>
+          <div class="h-60 w-full flex items-end justify-center gap-10 border-b border-slate-200 px-4">
+            <div class="flex flex-col items-center justify-end h-full w-20">
+              <span id="bar-profit-label" class="text-sm font-bold text-slate-800 mb-1">0</span>
+              <div id="bar-profit" class="bar w-full rounded-t-xl bg-blue-600" style="height: 0%"></div>
+            </div>
+            <div class="flex flex-col items-center justify-end h-full w-20">
+              <span id="bar-trap-label" class="text-sm font-bold text-slate-800 mb-1">0</span>
+              <div id="bar-trap" class="bar w-full rounded-t-xl bg-red-500" style="height: 0%"></div>
+            </div>
+          </div>
+          <div class="flex justify-center gap-10 px-4 mt-2 text-xs font-bold text-slate-600 text-center">
+            <span id="bar-profit-name" class="w-20">帳面淨利</span>
+            <span class="w-20">鎖住現金<br><span class="font-normal text-slate-400">(應收＋庫存)</span></span>
+          </div>
+          <p id="chart-caption" class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl mt-4 border border-slate-100 leading-relaxed"></p>
+        </div>
+
+        <!-- Traffic Light Alerts & Action Plan -->
+        <div class="lg:col-span-3 space-y-4">
+          <div id="alert-cashflow" class="p-5 rounded-2xl border-l-4 shadow-sm"></div>
+          <div id="alert-profit" class="p-5 rounded-2xl border-l-4 shadow-sm"></div>
+          <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+              <span>📋</span> 下週例會可立即執行的 3 個步驟
+            </h3>
+            <ul id="action-list" class="space-y-3 text-sm text-slate-700"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Early Bird Pre-sale Validation (Smoke Test CTA) -->
+    <section class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold mb-4">
+          🔥 早鳥預約
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black mb-3 leading-snug">
+          想要把這套工具接上你公司的 ERP / Excel 嗎？
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+          完整版將支援「匯入 ERP 報表一鍵生成給老闆與銀行看的簡報 PDF」、自動比對歷史月份與異常項目。<br class="hidden sm:inline" />
+          前 <strong class="text-white"><span class="nav-target">30</span> 名早鳥價 NT$490</strong>（原價 NT$1,990）。現在只留聯絡方式、不用付款；預約滿 <span class="nav-target">30</span> 人才啟動開發並通知您付款，未達標不收任何費用。
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="max-w-md mx-auto mb-7 bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+          <div class="flex justify-between text-xs font-semibold mb-2">
+            <span class="text-slate-300">目前早鳥預約進度</span>
+            <span class="text-amber-400"><span id="progress-count">0</span> / <span class="nav-target">30</span> 人</span>
+          </div>
+          <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">達標立即啟動完整版開發並優先通知內測</p>
+        </div>
+
+        <button onclick="openModal()" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg px-8 py-4 rounded-xl shadow-lg shadow-amber-500/25 transition active:scale-[0.98]">
+          <span>預約早鳥名額（NT$490）</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 px-4">
+    <p>© 2026 財報急診室 AI（Build in Public 驗證原型）· 財務數字皆於本地端運算，絕不保存您的財務資料。</p>
+    <p class="mt-1">測試版的診斷依產業參考門檻判讀；早鳥預約只會留下您填寫的聯絡方式與產業別。</p>
+  </footer>
+
+  <!-- Early Bird Modal -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative fade-in">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-lg" aria-label="關閉">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Form View -->
+      <div id="modal-form-view">
+        <div class="inline-block px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold mb-2">早鳥保留席位</div>
+        <h3 class="text-xl font-black text-slate-900 mb-1">預約《財報急診室 AI》完整版</h3>
+        <p class="text-sm text-slate-500 mb-5">留下聯絡方式保留 NT$490 優惠資格。現在不用付款，達標 <span class="nav-target">30</span> 人時才通知您。</p>
+
+        <form onsubmit="submitEarlyBird(event)" class="space-y-4">
+          <div>
+            <label for="contact-input" class="block text-sm font-bold text-slate-700 mb-1.5">Email 或 LINE ID <span class="text-red-500">*</span></label>
+            <input type="text" id="contact-input" required maxlength="100" placeholder="例如：boss@company.com 或 LINE ID"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-sm" />
+          </div>
+
+          <div>
+            <label for="industry-select" class="block text-sm font-bold text-slate-700 mb-1.5">公司產業 <span class="text-red-500">*</span></label>
+            <select id="industry-select" required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-sm bg-white">
+              <option value="" disabled selected>請選擇您的產業</option>
+              <option value="manufacturing">製造業 / 加工廠</option>
+              <option value="wholesale">批發 / 零售 / 電商</option>
+              <option value="fb">餐飲 / 中央廚房</option>
+              <option value="construction">營造 / 室內裝修工程</option>
+              <option value="service">專業服務 / 顧問 / 行銷</option>
+              <option value="other">其他中小企業</option>
+            </select>
+          </div>
+
+          <p id="submit-error" class="hidden text-sm text-red-600 font-medium"></p>
+
+          <button type="submit" id="submit-btn" class="w-full bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold py-3 rounded-xl transition shadow-md mt-2">
+            確認預約早鳥名額 →
+          </button>
+        </form>
+      </div>
+
+      <!-- Modal Success View -->
+      <div id="modal-success-view" class="hidden text-center py-4">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+          🎉
+        </div>
+        <h3 class="text-xl font-black text-slate-900 mb-2">感謝您的預約！</h3>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+          我們已為您保留 <strong>NT$490 早鳥資格</strong>。<br>
+          預約滿 <span class="nav-target">30</span> 人時，會透過您留下的聯絡方式通知啟動內測與付款方式。
+        </p>
+        <p id="test-mode-note" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mb-4">
+          測試模式：尚未設定接收網址，這筆預約只存在這台電腦的瀏覽器裡。
+        </p>
+        <button onclick="closeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-xl transition">
+          返回診斷報告
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-xl z-50 hidden transition-opacity duration-300 flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-message">已複製到剪貼簿</span>
+  </div>
+
+  <script>
+    // ============================================================
+    // 設定區：上線前只要改這裡
+    // ============================================================
+    const CONFIG = {
+      // 預約資料要送去的網址（例如 Google Apps Script 網頁應用程式網址）。
+      // 留空 = 測試模式，預約只存在訪客自己的瀏覽器，你收不到。
+      SUBMIT_URL: '',
+      // 你「實際」已收到的預約人數，請依名單手動更新，不要灌水。
+      BASE_COUNT: 0,
+      // 早鳥名額
+      TARGET: 30
+    };
+
+    // 產業參考門檻（天）：[黃燈起點, 紅燈起點]。為一般經驗值，可依需要調整。
+    const INDUSTRIES = {
+      manufacturing: { name: '製造業',     dso: [75, 105], dio: [60, 90] },
+      wholesale:     { name: '批發／零售', dso: [45, 75],  dio: [45, 75] },
+      fb:            { name: '餐飲業',     dso: [10, 20],  dio: [10, 20] },
+      construction:  { name: '營造／工程', dso: [90, 120], dio: [60, 120] },
+      service:       { name: '專業服務',   dso: [60, 90],  dio: [15, 30] },
+      other:         { name: '其他產業',   dso: [60, 90],  dio: [60, 90] }
+    };
+    const MARGIN_YELLOW = 8; // 淨利率低於 8% 黃燈，虧損紅燈
+
+    const LEVEL = {
+      green:  { emoji: '🟢', word: '綠燈', rank: 0, badge: 'bg-emerald-100 text-emerald-800', box: 'border-emerald-500 bg-emerald-50 text-emerald-900', text: 'text-emerald-800', bar: 'bg-emerald-500' },
+      yellow: { emoji: '🟡', word: '黃燈', rank: 1, badge: 'bg-amber-100 text-amber-800',     box: 'border-amber-500 bg-amber-50 text-amber-900',       text: 'text-amber-800',   bar: 'bg-amber-500' },
+      red:    { emoji: '🔴', word: '紅燈', rank: 2, badge: 'bg-red-100 text-red-800',         box: 'border-red-500 bg-red-50 text-red-900',             text: 'text-red-800',     bar: 'bg-red-500' }
+    };
+    const BADGE_BASE = 'text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md ';
+    const STORAGE_KEY = 'ercf_early_bird';
+
+    // Global state
+    let latestSummaryText = '';
+    let hasRunDiagnosis = false;
+    let hasReserved = false;
+    try { hasReserved = !!localStorage.getItem(STORAGE_KEY); } catch (e) {}
+
+    document.querySelectorAll('.nav-target').forEach(el => el.textContent = CONFIG.TARGET);
+    updateProgressUI();
+
+    function fmt(n) {
+      return Number(n).toLocaleString('zh-TW', { maximumFractionDigits: 1 });
+    }
+    function levelOf(value, [y, r]) {
+      return value > r ? 'red' : value > y ? 'yellow' : 'green';
+    }
+    function worse(a, b) {
+      return LEVEL[a].rank >= LEVEL[b].rank ? a : b;
+    }
+
+    // 1. Tab Switching
+    function switchTab(mode) {
+      const tabManual = document.getElementById('tab-manual');
+      const tabCsv = document.getElementById('tab-csv');
+      const isManual = mode === 'manual';
+      const base = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition ';
+      tabManual.className = base + (isManual ? 'tab-active' : 'tab-inactive');
+      tabCsv.className = base + (isManual ? 'tab-inactive' : 'tab-active');
+      document.getElementById('panel-manual').classList.toggle('hidden', !isManual);
+      document.getElementById('panel-csv').classList.toggle('hidden', isManual);
+      document.getElementById('preset-buttons').classList.toggle('hidden', !isManual);
+    }
+
+    // 2. Load Preset Data
+    function setInputs(rev, profit, ar, inv) {
+      document.getElementById('input-rev').value = rev;
+      document.getElementById('input-profit').value = profit;
+      document.getElementById('input-ar').value = ar;
+      document.getElementById('input-inv').value = inv;
+    }
+    function loadPreset(type) {
+      if (type === 'manufacturing') {
+        document.getElementById('input-industry').value = 'manufacturing';
+        setInputs(500, 32, 1600, 1700);
+        showToast('已帶入「製造業（現金吃緊）」範例數據', '🏭');
+      } else if (type === 'fb') {
+        document.getElementById('input-industry').value = 'fb';
+        setInputs(300, 38, 25, 40);
+        showToast('已帶入「餐飲業（周轉健康）」範例數據', '🍽️');
+      } else if (type === 'tsmc') {
+        // 台積電 2025 Q3 合併財報（單位：萬元）。營收 9,899.2 億、稅後淨利 4,523 億，除以 3 取月平均；
+        // 應收帳款 3,078.1 億、存貨 2,886.9 億為 2025/9/30 期末餘額。
+        document.getElementById('input-industry').value = 'manufacturing';
+        setInputs(32997333, 15076667, 30781400, 28868900);
+        showToast('已帶入「台積電 2025 Q3 月均」財報數據', '💎');
+      } else if (type === 'weichuan') {
+        // 味全（1201）2025 全年合併財報（單位：萬元）。營收 218.42 億、淨利 2.03 億，除以 12 取月平均；
+        // 應收帳款 26.53 億、存貨 16.77 億為 2025/12/31 期末餘額。
+        document.getElementById('input-industry').value = 'manufacturing';
+        setInputs(182017, 1692, 265300, 167700);
+        showToast('已帶入「味全 2025 全年月均」財報數據', '🥛');
+      }
+    }
+
+    // 3. Download Sample CSV
+    function downloadSampleCSV() {
+      const csvContent = '﻿營業收入,帳面淨利,應收帳款,庫存金額\n650,48,"1,800","1,500"\n';
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '財報急診室_範例範本.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('已下載標準範例 CSV 範本', '📥');
+    }
+
+    // 4. CSV Drag & Drop / File Parsing
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('csv-file-input');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-blue-500', 'bg-blue-50/50');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-blue-500', 'bg-blue-50/50');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-blue-500', 'bg-blue-50/50');
+      if (e.dataTransfer.files.length > 0) handleCSVFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) handleCSVFile(e.target.files[0]);
+    });
+
+    // 解析 CSV（支援雙引號包住的欄位，例如 "1,200"）
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += c;
+        } else if (c === '"') inQuotes = true;
+        else if (c === ',') { row.push(field); field = ''; }
+        else if (c === '\n' || c === '\r') {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          row.push(field); rows.push(row); row = []; field = '';
+        } else field += c;
+      }
+      if (field !== '' || row.length) { row.push(field); rows.push(row); }
+      return rows.filter(r => r.some(v => v.trim() !== ''));
+    }
+
+    // 把 "1,200"、"NT$ 300 萬"、"(12)" 轉成數字；無法辨識回傳 NaN
+    function toNumber(raw) {
+      let s = String(raw).trim().replace(/[,\s，]/g, '').replace(/NT\$|\$|萬元|萬|元/g, '');
+      let negative = false;
+      if (/^\(.*\)$/.test(s) || /^（.*）$/.test(s)) { negative = true; s = s.slice(1, -1); }
+      if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+      const n = parseFloat(s);
+      return negative ? -n : n;
+    }
+
+    const HEADER_ALIASES = {
+      rev:    ['營業收入', '營收', '收入', '銷貨收入', '營業收入淨額', 'revenue', 'sales'],
+      profit: ['帳面淨利', '淨利', '本期淨利', '稅後淨利', '本期損益', 'netincome', 'profit'],
+      ar:     ['應收帳款', '應收', '應收帳款淨額', 'ar', 'accountsreceivable'],
+      inv:    ['庫存金額', '庫存', '存貨', 'inventory']
+    };
+    function normalizeHeader(h) {
+      return String(h).replace(/^﻿/, '').replace(/[（(].*?[）)]/g, '').replace(/[\s_\-]/g, '').toLowerCase();
+    }
+
+    function decodeCSV(buffer) {
+      try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+      } catch (e) {
+        return new TextDecoder('big5').decode(buffer); // Excel 繁中版預設另存的編碼
+      }
+    }
+
+    function handleCSVFile(file) {
+      const statusBox = document.getElementById('csv-status');
+      const statusText = document.getElementById('csv-status-text');
+      const errorBox = document.getElementById('csv-error');
+      errorBox.classList.add('hidden');
+
+      const fail = (msg) => {
+        errorBox.textContent = `⚠️ ${msg}`;
+        errorBox.classList.remove('hidden');
+        statusBox.classList.add('hidden');
+      };
+
+      if (!file.name.toLowerCase().endsWith('.csv')) {
+        fail('請上傳 .csv 格式的試算表檔案（Excel 可用「另存新檔 → CSV」）。');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const rows = parseCSV(decodeCSV(e.target.result));
+          if (rows.length === 0) throw new Error('檔案是空的。');
+
+          const header = rows[0].map(normalizeHeader);
+          const firstRowIsData = rows[0].slice(0, 4).every(v => !isNaN(toNumber(v)));
+          let idx = null, note = '';
+
+          if (!firstRowIsData) {
+            idx = {};
+            for (const key in HEADER_ALIASES) {
+              const pos = header.findIndex(h => HEADER_ALIASES[key].includes(h));
+              if (pos >= 0) idx[key] = pos;
+            }
+            const missing = Object.keys(HEADER_ALIASES).filter(k => idx[k] === undefined);
+            if (missing.length) {
+              const names = { rev: '營業收入', profit: '帳面淨利', ar: '應收帳款', inv: '庫存金額' };
+              throw new Error(`找不到欄位：${missing.map(k => names[k]).join('、')}。請確認標題列名稱，或下載標準範例範本對照。`);
+            }
+          } else {
+            idx = { rev: 0, profit: 1, ar: 2, inv: 3 };
+            note = '（檔案沒有標題列，依前 4 欄順序讀取）';
+          }
+
+          const dataRows = firstRowIsData ? rows : rows.slice(1);
+          if (dataRows.length === 0) throw new Error('只有標題列，沒有數據列。');
+          const row = dataRows[0];
+          const v = {
+            rev: toNumber(row[idx.rev] ?? ''),
+            profit: toNumber(row[idx.profit] ?? ''),
+            ar: toNumber(row[idx.ar] ?? ''),
+            inv: toNumber(row[idx.inv] ?? '')
+          };
+          const bad = Object.keys(v).filter(k => isNaN(v[k]));
+          if (bad.length) throw new Error('第一筆數據有欄位不是數字，請檢查是否有空白或文字。');
+
+          setInputs(v.rev, v.profit, v.ar, v.inv);
+          if (dataRows.length > 1) note += `（檔案共 ${dataRows.length} 筆數據，使用第 1 筆）`;
+
+          statusText.textContent = `成功解析「${file.name}」：營收 ${fmt(v.rev)} 萬、淨利 ${fmt(v.profit)} 萬、應收 ${fmt(v.ar)} 萬、庫存 ${fmt(v.inv)} 萬 ${note}`;
+          statusBox.classList.remove('hidden');
+          showToast('CSV 解析成功，請確認產業後點「開始財務診斷」', '✅');
+        } catch (err) {
+          fail(`解析失敗：${err.message}`);
+        }
+      };
+      reader.onerror = () => fail('讀取檔案失敗，請再試一次。');
+      reader.readAsArrayBuffer(file);
+    }
+
+    function resetCSV() {
+      fileInput.value = '';
+      document.getElementById('csv-status').classList.add('hidden');
+      document.getElementById('csv-error').classList.add('hidden');
+    }
+
+    // 5. Run Diagnosis
+    function runDiagnosis() {
+      const rev = parseFloat(document.getElementById('input-rev').value);
+      const profit = parseFloat(document.getElementById('input-profit').value);
+      const ar = parseFloat(document.getElementById('input-ar').value);
+      const inv = parseFloat(document.getElementById('input-inv').value);
+      const indKey = document.getElementById('input-industry').value;
+      const ind = INDUSTRIES[indKey];
+
+      if (isNaN(rev) || rev <= 0 || isNaN(profit) || isNaN(ar) || isNaN(inv) || ar < 0 || inv < 0) {
+        showToast('請輸入有效的財務數字（營收需大於 0，應收與庫存不可為負）', '⚠️');
+        return;
+      }
+
+      const margin = (profit / rev) * 100;
+      const dso = (ar / rev) * 30;
+      const dio = (inv / rev) * 30;
+      const cashTrap = ar + inv;
+      const trapMonths = cashTrap / rev;
+
+      const dsoLvl = levelOf(dso, ind.dso);
+      const dioLvl = levelOf(dio, ind.dio);
+      const cashLvl = worse(dsoLvl, dioLvl);
+      const marginLvl = profit < 0 ? 'red' : margin < MARGIN_YELLOW ? 'yellow' : 'green';
+
+      document.getElementById('result-subtitle').textContent =
+        `依您輸入的本月關鍵指標與「${ind.name}」參考門檻即時運算`;
+
+      // KPI Cards
+      document.getElementById('kpi-margin').textContent = `${margin.toFixed(1)}%`;
+      document.getElementById('kpi-dso').textContent = `${dso.toFixed(0)} 天`;
+      document.getElementById('kpi-dio').textContent = `${dio.toFixed(0)} 天`;
+      document.getElementById('kpi-trap').textContent = `${fmt(cashTrap)} 萬`;
+
+      const setBadge = (id, lvl, text) => {
+        const el = document.getElementById(id);
+        el.textContent = `${LEVEL[lvl].emoji} ${text}`;
+        el.className = BADGE_BASE + LEVEL[lvl].badge;
+      };
+      setBadge('kpi-margin-badge', marginLvl,
+        marginLvl === 'red' ? '本月虧損' : marginLvl === 'yellow' ? '獲利偏薄' : '獲利穩健');
+      setBadge('kpi-dso-badge', dsoLvl, `${ind.name}超過 ${ind.dso[0]} 天留意`);
+      setBadge('kpi-dio-badge', dioLvl, `${ind.name}超過 ${ind.dio[0]} 天留意`);
+      setBadge('kpi-trap-badge', cashLvl, `約 ${trapMonths.toFixed(1)} 個月營收`);
+
+      renderChart(profit, cashTrap, cashLvl);
+
+      // Chart caption
+      let caption;
+      if (profit <= 0) {
+        caption = `💡 本月帳面${profit < 0 ? `虧損 <strong>${fmt(-profit)} 萬</strong>` : '沒有獲利'}，同時還有 <strong>${fmt(cashTrap)} 萬</strong> 卡在應收帳款與庫存，現金壓力是雙重的。`;
+      } else if (cashLvl !== 'green') {
+        caption = `💡 被應收帳款與庫存鎖住的現金（<strong>${fmt(cashTrap)} 萬</strong>）是本月淨利的 <strong>${fmt(Math.round(cashTrap / profit))} 倍</strong>、約 ${trapMonths.toFixed(1)} 個月營收。帳面有賺，現金卻押在客戶和倉庫裡，這就是「有賺錢卻沒現金」的原因。`;
+      } else {
+        caption = `💡 應收＋庫存共 <strong>${fmt(cashTrap)} 萬</strong>（約 ${trapMonths.toFixed(1)} 個月營收），在${ind.name}的參考範圍內，帳面獲利能順利轉成現金。建議持續追蹤下月回收狀況。`;
+      }
+      document.getElementById('chart-caption').innerHTML = caption;
+
+      // Traffic Light: Cash Flow
+      const cashTexts = {
+        red: `收款 ${dso.toFixed(0)} 天、庫存 ${dio.toFixed(0)} 天，至少一項已超過${ind.name}的警戒線。共有 <strong>${fmt(cashTrap)} 萬元</strong> 卡在應收帳款（${fmt(ar)} 萬）與庫存（${fmt(inv)} 萬），約等於 ${trapMonths.toFixed(1)} 個月營收。若下月有大額付款或進入淡季，資金調度會很吃緊。建議立即啟動「逾期客戶分級催收」與「呆滯庫存促銷變現」。`,
+        yellow: `收款 ${dso.toFixed(0)} 天、庫存 ${dio.toFixed(0)} 天，已高於${ind.name}的一般水準但尚未失控。${fmt(cashTrap)} 萬的應收與庫存約等於 ${trapMonths.toFixed(1)} 個月營收，建議盯緊帳齡較長的客戶與周轉慢的品項，避免下個月轉成紅燈。`,
+        green: `收款 ${dso.toFixed(0)} 天、庫存 ${dio.toFixed(0)} 天，都在${ind.name}的參考範圍內，資金轉換成現金的效率良好。建議維持現有收款帳期與補貨節奏，並保留 3 個月以上的營運預備金。`
+      };
+      const cashTitle = { red: '現金流警示', yellow: '現金流留意', green: '現金流健康' };
+      renderAlert('alert-cashflow', cashLvl, `${cashTitle[cashLvl]}：${LEVEL[cashLvl].word}`, cashTexts[cashLvl]);
+
+      // Traffic Light: Profitability
+      const profitTexts = {
+        red: `本月淨利為 <strong>${fmt(profit)} 萬</strong>（淨利率 ${margin.toFixed(1)}%），已經是虧損。請先確認是一次性費用（例如年終、設備維修、存貨跌價）還是本業結構性虧損；若是後者，需要立即檢討售價、產品組合與固定費用。`,
+        yellow: `淨利率 ${margin.toFixed(1)}%，低於 ${MARGIN_YELLOW}%，本業獲利緩衝空間較小。一旦原物料、運費或人工成本上漲 3%～5%，帳面淨利就可能大幅縮水甚至轉虧。建議優先檢視營收佔比高但毛利最低的產品線，評估調價或優化採購成本。`,
+        green: `淨利率 ${margin.toFixed(1)}%，具備良好的本業獲利能力與成本波動防禦力。建議進一步確認獲利是否集中於單一主力客戶，並可適度將部分淨利投入高毛利渠道或自動化設備。`
+      };
+      const profitTitle = { red: '獲利能力警示', yellow: '獲利能力留意', green: '獲利能力穩健' };
+      renderAlert('alert-profit', marginLvl, `${profitTitle[marginLvl]}：${LEVEL[marginLvl].word}`, profitTexts[marginLvl]);
+
+      // Action List
+      const step3 = {
+        red: { html: `<strong>虧損原因拆解（老闆／財務）：</strong>本月虧損 <strong>${fmt(-profit)} 萬</strong>，請財務把費用分成「一次性」與「每月固定」兩類，下週例會確認下月能否轉正。`, text: '拆解虧損原因，區分一次性與固定費用，確認下月能否轉正。' },
+        yellow: { html: `<strong>成本結構健檢（主管例會）：</strong>淨利率目前僅 <strong>${margin.toFixed(1)}%</strong>，請檢視本月變動成本佔比最高的 3 項支出，找出可議價或替代的空間。`, text: '檢視前三高變動成本項目，評估調價或採購優化。' },
+        green: { html: `<strong>現金安全水位確認（老闆／財務）：</strong>在維持淨利率 <strong>${margin.toFixed(1)}%</strong> 的前提下，試算未來 60 天固定支出，確認帳上現金足夠支應。`, text: '確認未來 60 天固定支出與帳上安全現金水位。' }
+      }[marginLvl];
+      const actions = [
+        `<strong>應收帳款清查（業務部門）：</strong>請財務列出期末應收 <strong>${fmt(ar)} 萬</strong> 中「超過約定帳期」的前 5 大客戶，下週三前逐一確認預計入帳日。`,
+        `<strong>庫存去化會議（倉管／採購）：</strong>盤點期末庫存 <strong>${fmt(inv)} 萬</strong>，標記超過 90 天未動銷品項，設定 30 天內折價出清或搭售目標。`,
+        step3.html
+      ];
+      document.getElementById('action-list').innerHTML = actions.map((item, i) => `
+        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+          <span class="leading-relaxed">${item}</span>
+        </li>
+      `).join('');
+
+      // Clipboard Summary Text
+      const cashSummary = {
+        red: '紅燈警示（應收或庫存天數超過產業警戒線，建議優先催收與去化庫存）',
+        yellow: '黃燈留意（周轉天數偏高，需盯緊帳齡與慢動品項）',
+        green: '綠燈健康（周轉效率在產業參考範圍內）'
+      }[cashLvl];
+      const profitSummary = {
+        red: '紅燈警示（本月虧損，需拆解原因）',
+        yellow: '黃燈留意（淨利率偏薄，需防範成本波動）',
+        green: '綠燈穩健（具成本防禦力）'
+      }[marginLvl];
+      latestSummaryText =
+`【財報急診室 AI｜本月經營快篩摘要】（產業：${ind.name}）
+• 營業收入：${fmt(rev)} 萬元
+• 帳面淨利：${fmt(profit)} 萬元（淨利率 ${margin.toFixed(1)}%）
+• 應收帳款：${fmt(ar)} 萬元（約 ${dso.toFixed(0)} 天營收）
+• 期末庫存：${fmt(inv)} 萬元（約 ${dio.toFixed(0)} 天營收）
+• 現金積壓總額：${fmt(cashTrap)} 萬元（約 ${trapMonths.toFixed(1)} 個月營收）
+
+【診斷結論】
+- 現金流狀態：${cashSummary}
+- 獲利能力：${profitSummary}
+
+【下週例會行動重點】
+1. 業務確認前 5 大逾期應收帳款預計入帳日。
+2. 倉管盤點超過 90 天呆滯庫存並擬定去化方案。
+3. ${step3.text}`;
+
+      hasRunDiagnosis = true;
+      const resultSection = document.getElementById('result-section');
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderAlert(id, lvl, title, body) {
+      const el = document.getElementById(id);
+      el.className = `p-5 rounded-2xl border-l-4 shadow-sm ${LEVEL[lvl].box}`;
+      el.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="text-xl leading-none mt-0.5">${LEVEL[lvl].emoji}</span>
+          <div>
+            <h4 class="font-bold text-base mb-1">${title}</h4>
+            <p class="text-sm ${LEVEL[lvl].text} leading-relaxed">${body}</p>
+          </div>
+        </div>`;
+    }
+
+    // Pure-HTML bar chart (no external library, works offline)
+    function renderChart(profit, cashTrap, cashLvl) {
+      const max = Math.max(Math.abs(profit), cashTrap, 1);
+      const pct = (v) => Math.max((Math.abs(v) / max) * 85, v === 0 ? 0 : 2); // 85% 留空間給數字
+
+      const barProfit = document.getElementById('bar-profit');
+      barProfit.style.height = pct(profit) + '%';
+      barProfit.className = 'bar w-full rounded-t-xl ' + (profit < 0 ? 'bg-red-300' : 'bg-blue-600');
+      document.getElementById('bar-profit-label').textContent = fmt(profit);
+      document.getElementById('bar-profit-name').textContent = profit < 0 ? '帳面虧損' : '帳面淨利';
+
+      const barTrap = document.getElementById('bar-trap');
+      barTrap.style.height = pct(cashTrap) + '%';
+      barTrap.className = 'bar w-full rounded-t-xl ' + LEVEL[cashLvl].bar;
+      document.getElementById('bar-trap-label').textContent = fmt(cashTrap);
+    }
+
+    // 6. Copy Summary to Clipboard
+    function copySummary() {
+      if (!latestSummaryText) return;
+      const fallback = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = latestSummaryText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(textarea);
+        ok ? showToast('已複製摘要文字，可直接貼上給老闆或銀行', '📋')
+           : showToast('複製失敗，請手動選取內容', '⚠️');
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(latestSummaryText)
+          .then(() => showToast('已複製摘要文字，可直接貼上給老闆或銀行', '📋'))
+          .catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    // 7. Early Bird Modal Logic
+    function openModal() {
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      document.getElementById('modal-form-view').classList.toggle('hidden', hasReserved);
+      document.getElementById('modal-success-view').classList.toggle('hidden', !hasReserved);
+      document.getElementById('test-mode-note').classList.toggle('hidden', !!CONFIG.SUBMIT_URL);
+      const sel = document.getElementById('industry-select');
+      if (!hasReserved && !sel.value) sel.value = document.getElementById('input-industry').value;
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    async function submitEarlyBird(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const errEl = document.getElementById('submit-error');
+      errEl.classList.add('hidden');
+
+      // 只送聯絡方式與產業，不送任何財務數字
+      const record = {
+        time: new Date().toISOString(),
+        contact: document.getElementById('contact-input').value.trim(),
+        industry: INDUSTRIES[document.getElementById('industry-select').value]?.name || '',
+        ranDiagnosis: hasRunDiagnosis ? '是' : '否'
+      };
+      if (!record.contact) return;
+
+      btn.disabled = true;
+      btn.textContent = '送出中…';
+      try {
+        if (CONFIG.SUBMIT_URL) {
+          // text/plain + no-cors：Google Apps Script 可直接接收，不會被瀏覽器擋
+          await fetch(CONFIG.SUBMIT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(record)
+          });
+        } else {
+          console.warn('[財報急診室] 尚未設定 CONFIG.SUBMIT_URL，預約只存在本機瀏覽器：', record);
+        }
+        try { localStorage.setItem(STORAGE_KEY, record.time); } catch (err) {}
+        hasReserved = true;
+        updateProgressUI();
+        document.getElementById('modal-form-view').classList.add('hidden');
+        document.getElementById('modal-success-view').classList.remove('hidden');
+        showToast('早鳥預約成功！', '🎉');
+      } catch (err) {
+        errEl.textContent = '送出失敗，請檢查網路後再試一次。';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '確認預約早鳥名額 →';
+      }
+    }
+
+    function updateProgressUI() {
+      const count = Math.min(CONFIG.BASE_COUNT + (hasReserved ? 1 : 0), CONFIG.TARGET);
+      document.getElementById('progress-count').textContent = count;
+      document.getElementById('progress-bar').style.width = `${(count / CONFIG.TARGET) * 100}%`;
+    }
+
+    // 8. Toast Helper
+    let toastTimer = null;
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+  </script>
+</body>
+</html>
