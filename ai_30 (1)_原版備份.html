@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>財報急診室 AI｜中小企業 30 秒經營診斷</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for Visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .tab-inactive {
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Brand Bar -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white font-bold shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <span class="font-bold text-slate-900 tracking-tight text-lg">財報急診室 <span class="text-blue-600">AI</span></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          早鳥預購剩餘 <span id="nav-remaining" class="font-bold">13</span> 席
+        </span>
+        <button onclick="openModal()" class="text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg transition shadow-sm">
+          預約早鳥 NT$490
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 1. Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-semibold mb-4 shadow-sm">
+        <span>🚀</span>
+        <span>Build in Public 測試版 · 30 秒搞定經營檢討</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+        財報急診室 AI
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        不用懂會計科目，輸入 4 個本月關鍵數字（或直接匯入 CSV 報表），<br class="hidden sm:inline" />
+        立刻抓出<strong class="text-slate-900 font-bold border-b-2 border-amber-400">「有賺錢卻沒現金」</strong>的隱形漏洞
+      </p>
+    </section>
+
+    <!-- 2. Input Card with Mode Tabs -->
+    <section class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200 overflow-hidden mb-10">
+      <!-- Tabs Header -->
+      <div class="p-4 sm:p-5 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/70 w-full sm:w-auto">
+          <button id="tab-manual" onclick="switchTab('manual')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-active">
+            ✍️ 快速手動輸入
+          </button>
+          <button id="tab-csv" onclick="switchTab('csv')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-inactive">
+            📄 上傳 CSV 試算表
+          </button>
+        </div>
+
+        <!-- Quick Presets (Only visible in Manual Mode) -->
+        <div id="preset-buttons" class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">一鍵帶入範例：</span>
+          <button onclick="loadPreset('manufacturing')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-blue-500 hover:text-blue-600 font-medium transition shadow-sm">
+            🏭 製造業（現金吃緊）
+          </button>
+          <button onclick="loadPreset('fb')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-emerald-500 hover:text-emerald-600 font-medium transition shadow-sm">
+            🍽️ 餐飲業（周轉健康）
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Mode A: Manual Input -->
+        <div id="panel-manual">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="input-rev" class="block text-sm font-bold text-slate-700 mb-2">
+                本月營業收入 <span class="text-slate-400 font-normal">(萬元)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-rev" value="500" min="1" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：500" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-profit" class="block text-sm font-bold text-slate-700 mb-2">
+                本月帳面淨利 <span class="text-slate-400 font-normal">(萬元)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-profit" value="32" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：32" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-ar" class="block text-sm font-bold text-slate-700 mb-2">
+                期末應收帳款 <span class="text-slate-400 font-normal">(萬元)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-ar" value="185" min="0" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：185" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-inv" class="block text-sm font-bold text-slate-700 mb-2">
+                期末庫存金額 <span class="text-slate-400 font-normal">(萬元)</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="input-inv" value="210" min="0" step="any"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-lg font-semibold text-slate-900 transition" placeholder="例如：210" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">萬</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: CSV Upload -->
+        <div id="panel-csv" class="hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <p class="text-sm text-slate-600">
+              支援標準欄位：<code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 text-xs">營業收入, 帳面淨利, 應收帳款, 庫存金額</code>（單位：萬元）
+            </p>
+            <button onclick="downloadSampleCSV()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-800 transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              下載標準範例 CSV 範本
+            </button>
+          </div>
+
+          <div id="drop-zone"
+            class="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/40 rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition">
+            <input type="file" id="csv-file-input" accept=".csv" class="hidden" />
+            <div class="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center mx-auto mb-3 text-blue-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <p class="font-semibold text-slate-800 mb-1">點擊選擇 CSV 檔案，或將檔案拖放至此</p>
+            <p class="text-xs text-slate-500">資料僅在您的瀏覽器本地運算，絕不上傳至伺服器，保障財報隱私</p>
+          </div>
+
+          <div id="csv-status" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">✅</span>
+              <span id="csv-status-text" class="font-medium">成功解析檔案</span>
+            </div>
+            <button onclick="resetCSV()" class="text-xs underline hover:text-emerald-950 font-semibold">重新上傳</button>
+          </div>
+          <div id="csv-error" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <button onclick="runDiagnosis()" class="w-full mt-7 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 rounded-xl shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
+          <span>啟動 AI 財務診斷</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. AI Diagnosis Results Section -->
+    <section id="result-section" class="hidden space-y-6 mb-12 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900">📊 AI 經營診斷報告</h2>
+          <p class="text-sm text-slate-500 mt-0.5">根據您輸入的本月關鍵指標即時運算</p>
+        </div>
+        <button onclick="copySummary()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-slate-900 text-slate-800 font-semibold text-sm shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          複製給老闆／銀行看的摘要
+        </button>
+      </div>
+
+      <!-- KPI Cards Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">淨利率</p>
+          <p id="kpi-margin" class="text-2xl sm:text-3xl font-black text-slate-900">0%</p>
+          <p id="kpi-margin-badge" class="text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md">-</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">應收帳款佔營收比</p>
+          <p id="kpi-ar-ratio" class="text-2xl sm:text-3xl font-black text-slate-900">0%</p>
+          <p class="text-xs text-slate-400 mt-2">警戒線：35% 以上</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">庫存佔營收比</p>
+          <p id="kpi-inv-ratio" class="text-2xl sm:text-3xl font-black text-slate-900">0%</p>
+          <p class="text-xs text-slate-400 mt-2">警戒線：30% 以上</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 mb-1">現金積壓總額</p>
+          <p id="kpi-trap" class="text-2xl sm:text-3xl font-black text-slate-900">0 萬</p>
+          <p id="kpi-trap-badge" class="text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md">-</p>
+        </div>
+      </div>
+
+      <!-- Chart + Traffic Light Report -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <!-- Chart Container -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">帳面獲利 vs. 鎖住現金</h3>
+            <p class="text-xs text-slate-500 mb-4">單位：萬元（新台幣）</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="comparisonChart"></canvas>
+          </div>
+          <p id="chart-caption" class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl mt-4 border border-slate-100 leading-relaxed"></p>
+        </div>
+
+        <!-- Traffic Light Alerts & Action Plan -->
+        <div class="lg:col-span-3 space-y-4">
+          <!-- Cash Flow Alert -->
+          <div id="alert-cashflow" class="p-5 rounded-2xl border-l-4 shadow-sm"></div>
+
+          <!-- Profitability Alert -->
+          <div id="alert-profit" class="p-5 rounded-2xl border-l-4 shadow-sm"></div>
+
+          <!-- Next Week Action List -->
+          <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+              <span>📋</span> 下週例會可立即執行的 3 個步驟
+            </h3>
+            <ul id="action-list" class="space-y-3 text-sm text-slate-700"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Early Bird Pre-sale Validation (Smoke Test CTA) -->
+    <section class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      <!-- Decorative gradient glow -->
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold mb-4">
+          🔥 早鳥預售驗證（Smoke Test）
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black mb-3 leading-snug">
+          想要把這套工具接上你公司的 ERP / Excel 嗎？
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+          完整版將支援「匯入 ERP 報表一鍵生成給老闆與銀行看的簡報 PDF」、自動比對歷史月份與異常項目。<br class="hidden sm:inline" />
+          目前開放 <strong class="text-white">前 30 名早鳥預購 NT$490</strong>（原價 NT$1,990，未滿 30 人啟動開發全額退費）。
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="max-w-md mx-auto mb-7 bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+          <div class="flex justify-between text-xs font-semibold mb-2">
+            <span class="text-slate-300">目前早鳥預約進度</span>
+            <span class="text-amber-400"><span id="progress-count">17</span> / 30 人</span>
+          </div>
+          <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 rounded-full transition-all duration-500" style="width: 56.6%;"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">達標 30 人立即啟動完整版開發並優先通知內測</p>
+        </div>
+
+        <button onclick="openModal()" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg px-8 py-4 rounded-xl shadow-lg shadow-amber-500/25 transition active:scale-[0.98]">
+          <span>預約早鳥名額（NT$490）</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <p>© 2026 財報急診室 AI（Build in Public 驗證原型）· 所有數據皆於本地端運算，絕不保存您的財務資料。</p>
+  </footer>
+
+  <!-- Early Bird Modal -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative fade-in">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Form View -->
+      <div id="modal-form-view">
+        <div class="inline-block px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold mb-2">早鳥保留席位</div>
+        <h3 class="text-xl font-black text-slate-900 mb-1">預約《財報急診室 AI》完整版</h3>
+        <p class="text-sm text-slate-500 mb-5">填寫聯絡方式保留 NT$490 優惠資格（免先刷卡，達標 30 人時通知您）。</p>
+
+        <form onsubmit="submitEarlyBird(event)" class="space-y-4">
+          <div>
+            <label for="contact-input" class="block text-sm font-bold text-slate-700 mb-1.5">Email 或 LINE ID <span class="text-red-500">*</span></label>
+            <input type="text" id="contact-input" required placeholder="例如：boss@company.com 或 LINE ID"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-sm" />
+          </div>
+
+          <div>
+            <label for="industry-select" class="block text-sm font-bold text-slate-700 mb-1.5">公司產業 <span class="text-red-500">*</span></label>
+            <select id="industry-select" required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none text-sm bg-white">
+              <option value="" disabled selected>請選擇您的產業</option>
+              <option value="製造業">製造業 / 加工廠</option>
+              <option value="批發零售">批發 / 零售 / 電商</option>
+              <option value="餐飲業">餐飲 / 中央廚房</option>
+              <option value="營造工程">營造 / 室內裝修工程</option>
+              <option value="專業服務">專業服務 / 顧問 / 行銷</option>
+              <option value="其他">其他中小企業</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition shadow-md mt-2">
+            確認預約早鳥名額 →
+          </button>
+        </form>
+      </div>
+
+      <!-- Modal Success View -->
+      <div id="modal-success-view" class="hidden text-center py-4">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+          🎉
+        </div>
+        <h3 class="text-xl font-black text-slate-900 mb-2">感謝您的預約！</h3>
+        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+          我們已為您保留 <strong>NT$490 早鳥資格</strong>。<br>
+          一旦預約滿 30 人，將立即透過您留下的聯絡方式通知啟動內測！
+        </p>
+        <button onclick="closeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-xl transition">
+          返回診斷報告
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-xl z-50 hidden transition-opacity duration-300 flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-message">已複製到剪貼簿</span>
+  </div>
+
+  <script>
+    // Global state
+    let chartInstance = null;
+    let latestSummaryText = '';
+    let reservedCount = 17;
+    const targetCount = 30;
+    let hasReserved = false;
+
+    // 1. Tab Switching
+    function switchTab(mode) {
+      const tabManual = document.getElementById('tab-manual');
+      const tabCsv = document.getElementById('tab-csv');
+      const panelManual = document.getElementById('panel-manual');
+      const panelCsv = document.getElementById('panel-csv');
+      const presets = document.getElementById('preset-buttons');
+
+      if (mode === 'manual') {
+        tabManual.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-active';
+        tabCsv.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-inactive';
+        panelManual.classList.remove('hidden');
+        panelCsv.classList.add('hidden');
+        presets.classList.remove('hidden');
+      } else {
+        tabCsv.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-active';
+        tabManual.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition tab-inactive';
+        panelCsv.classList.remove('hidden');
+        panelManual.classList.add('hidden');
+        presets.classList.add('hidden');
+      }
+    }
+
+    // 2. Load Preset Data
+    function loadPreset(type) {
+      if (type === 'manufacturing') {
+        document.getElementById('input-rev').value = 500;
+        document.getElementById('input-profit').value = 32;
+        document.getElementById('input-ar').value = 185;
+        document.getElementById('input-inv').value = 210;
+        showToast('已帶入「製造業（現金吃緊）」範例數據', '🏭');
+      } else if (type === 'fb') {
+        document.getElementById('input-rev').value = 300;
+        document.getElementById('input-profit').value = 38;
+        document.getElementById('input-ar').value = 25;
+        document.getElementById('input-inv').value = 40;
+        showToast('已帶入「餐飲業（周轉健康）」範例數據', '🍽️');
+      }
+    }
+
+    // 3. Download Sample CSV
+    function downloadSampleCSV() {
+      const csvContent = '\uFEFF營業收入,帳面淨利,應收帳款,庫存金額\n650,48,240,190\n';
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', '財報急診室_範例範本.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('已下載標準範例 CSV 範本', '📥');
+    }
+
+    // 4. CSV Drag & Drop / File Parsing
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('csv-file-input');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-blue-500', 'bg-blue-50/50');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-blue-500', 'bg-blue-50/50');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-blue-500', 'bg-blue-50/50');
+      if (e.dataTransfer.files.length > 0) {
+        handleCSVFile(e.dataTransfer.files[0]);
+      }
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleCSVFile(e.target.files[0]);
+      }
+    });
+
+    function handleCSVFile(file) {
+      const statusBox = document.getElementById('csv-status');
+      const statusText = document.getElementById('csv-status-text');
+      const errorBox = document.getElementById('csv-error');
+      errorBox.classList.add('hidden');
+
+      if (!file.name.toLowerCase().endsWith('.csv')) {
+        errorBox.textContent = '⚠️ 請上傳 .csv 格式的試算表檔案。';
+        errorBox.classList.remove('hidden');
+        statusBox.classList.add('hidden');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const text = e.target.result.trim();
+          const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+          if (lines.length < 2) {
+            throw new Error('CSV 內容不足，請至少包含標題列與一筆數據列。');
+          }
+          // Parse second line (first data row)
+          const values = lines[1].split(',').map(v => parseFloat(v.replace(/[^\d.-]/g, '')));
+          if (values.length < 4 || values.slice(0, 4).some(isNaN)) {
+            throw new Error('欄位格式不符，請下載「標準範例 CSV 範本」確認 4 個數字欄位。');
+          }
+
+          // Fill into manual inputs so diagnosis reads from single source of truth
+          document.getElementById('input-rev').value = values[0];
+          document.getElementById('input-profit').value = values[1];
+          document.getElementById('input-ar').value = values[2];
+          document.getElementById('input-inv').value = values[3];
+
+          statusText.textContent = `成功解析「${file.name}」：營收 ${values[0]} 萬、淨利 ${values[1]} 萬、應收 ${values[2]} 萬、庫存 ${values[3]} 萬`;
+          statusBox.classList.remove('hidden');
+          showToast('CSV 解析成功，請點擊「啟動 AI 財務診斷」', '✅');
+        } catch (err) {
+          errorBox.textContent = `⚠️ 解析失敗：${err.message}`;
+          errorBox.classList.remove('hidden');
+          statusBox.classList.add('hidden');
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function resetCSV() {
+      fileInput.value = '';
+      document.getElementById('csv-status').classList.add('hidden');
+      document.getElementById('csv-error').classList.add('hidden');
+    }
+
+    // 5. Run AI Diagnosis
+    function runDiagnosis() {
+      const rev = parseFloat(document.getElementById('input-rev').value);
+      const profit = parseFloat(document.getElementById('input-profit').value);
+      const ar = parseFloat(document.getElementById('input-ar').value);
+      const inv = parseFloat(document.getElementById('input-inv').value);
+
+      if (isNaN(rev) || rev <= 0 || isNaN(profit) || isNaN(ar) || isNaN(inv)) {
+        showToast('請輸入有效的財務數字（營收需大於 0）', '⚠️');
+        return;
+      }
+
+      const margin = (profit / rev) * 100;
+      const arRatio = (ar / rev) * 100;
+      const invRatio = (inv / rev) * 100;
+      const cashTrap = ar + inv;
+      const trapRatio = (cashTrap / rev) * 100;
+
+      // Update KPI Cards
+      document.getElementById('kpi-margin').textContent = `${margin.toFixed(1)}%`;
+      document.getElementById('kpi-ar-ratio').textContent = `${arRatio.toFixed(0)}%`;
+      document.getElementById('kpi-inv-ratio').textContent = `${invRatio.toFixed(0)}%`;
+      document.getElementById('kpi-trap').textContent = `${cashTrap.toLocaleString()} 萬`;
+
+      const marginBadge = document.getElementById('kpi-margin-badge');
+      if (margin < 8) {
+        marginBadge.textContent = '🟡 獲利偏薄';
+        marginBadge.className = 'text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
+      } else {
+        marginBadge.textContent = '🟢 獲利穩健';
+        marginBadge.className = 'text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800';
+      }
+
+      const trapBadge = document.getElementById('kpi-trap-badge');
+      if (trapRatio > 60) {
+        trapBadge.textContent = `🔴 佔營收 ${trapRatio.toFixed(0)}%`;
+        trapBadge.className = 'text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md bg-red-100 text-red-800';
+      } else {
+        trapBadge.textContent = `🟢 佔營收 ${trapRatio.toFixed(0)}%`;
+        trapBadge.className = 'text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800';
+      }
+
+      // Render Chart.js
+      renderChart(profit, cashTrap, ar, inv);
+
+      // Chart caption
+      const ratioMultiple = profit > 0 ? (cashTrap / profit).toFixed(1) : '—';
+      document.getElementById('chart-caption').innerHTML =
+        profit > 0 && cashTrap > profit
+          ? `💡 被應收帳款與庫存鎖住的現金（<strong>${cashTrap} 萬</strong>）是帳面淨利的 <strong>${ratioMultiple} 倍</strong>，這正是「帳面賺錢卻沒現金」的關鍵原因。`
+          : `💡 目前現金積壓總額為 <strong>${cashTrap} 萬</strong>（應收 ${ar} 萬＋庫存 ${inv} 萬），建議持續追蹤下月回收狀況。`;
+
+      // Traffic Light: Cash Flow
+      const cashAlert = document.getElementById('alert-cashflow');
+      if (trapRatio > 60) {
+        cashAlert.className = 'p-5 rounded-2xl border-l-4 border-red-500 bg-red-50 text-red-900 shadow-sm';
+        cashAlert.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="text-xl leading-none mt-0.5">🔴</span>
+            <div>
+              <h4 class="font-bold text-base mb-1">現金流警示：紅燈（積壓佔營收 ${trapRatio.toFixed(0)}%，超過 60% 警戒線）</h4>
+              <p class="text-sm text-red-800 leading-relaxed">
+                您有高達 <strong>${cashTrap} 萬元</strong> 卡在應收帳款（${ar} 萬）與庫存（${inv} 萬）中。若下月有大型付款或淡季來臨，資金鏈將面臨緊繃風險。建議立即啟動「帳齡超過 60 天客戶分級催收」與「呆滯庫存促銷變現」。
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        cashAlert.className = 'p-5 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm';
+        cashAlert.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="text-xl leading-none mt-0.5">🟢</span>
+            <div>
+              <h4 class="font-bold text-base mb-1">現金流健康：綠燈（積壓佔營收 ${trapRatio.toFixed(0)}%）</h4>
+              <p class="text-sm text-emerald-800 leading-relaxed">
+                應收帳款與庫存佔月營收比重維持在 60% 以下，顯示資金轉換現金的效率良好。建議維持現有收款帳期與補貨節奏，並將多餘現金保留為 3 個月以上的安全營運預備金。
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Traffic Light: Profitability
+      const profitAlert = document.getElementById('alert-profit');
+      if (margin < 8) {
+        profitAlert.className = 'p-5 rounded-2xl border-l-4 border-amber-500 bg-amber-50 text-amber-900 shadow-sm';
+        profitAlert.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="text-xl leading-none mt-0.5">🟡</span>
+            <div>
+              <h4 class="font-bold text-base mb-1">獲利能力評估：黃燈（淨利率 ${margin.toFixed(1)}%，低於 8%）</h4>
+              <p class="text-sm text-amber-800 leading-relaxed">
+                本業獲利緩衝空間較小。一旦下季原物料、運費或人工成本上漲 3%～5%，帳面淨利就可能大幅縮水甚至轉虧。建議優先檢視前 20% 貢獻營收但毛利最低的產品線，評估調價或優化採購成本。
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        profitAlert.className = 'p-5 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm';
+        profitAlert.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="text-xl leading-none mt-0.5">🟢</span>
+            <div>
+              <h4 class="font-bold text-base mb-1">獲利能力評估：綠燈（淨利率 ${margin.toFixed(1)}%）</h4>
+              <p class="text-sm text-emerald-800 leading-relaxed">
+                具備良好的本業獲利能力與成本波動防禦力。建議進一步確認獲利來源是否集中於單一主力客戶，並可適度將部分淨利投入高毛利渠道或自動化設備以放大優勢。
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Action List
+      const actions = [
+        `<strong>應收帳款清查（業務部門）：</strong>請財務列出期末應收 <strong>${ar} 萬</strong> 中「帳齡超過 60 天」的前 5 大客戶，下週三前逐一確認預計入帳日。`,
+        `<strong>庫存去化會議（倉管／採購）：</strong>盤點期末庫存 <strong>${inv} 萬</strong>，標記超過 90 天未動銷品項，設定 30 天內折價出清或搭售目標。`,
+        margin < 8
+          ? `<strong>成本結構健檢（主管例會）：</strong>淨利率目前僅 <strong>${margin.toFixed(1)}%</strong>，請檢視本月變動成本佔比最高的 3 項支出，找出可議價或替代的空間。`
+          : `<strong>現金安全水位確認（老闆／財務）：</strong>在維持淨利率 <strong>${margin.toFixed(1)}%</strong> 的前提下，試算未來 60 天固定支出，確認帳上現金足夠支應。`
+      ];
+      document.getElementById('action-list').innerHTML = actions.map((item, idx) => `
+        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span class="leading-relaxed">${item}</span>
+        </li>
+      `).join('');
+
+      // Prepare Clipboard Summary Text
+      latestSummaryText =
+`【財報急診室 AI｜本月經營快篩摘要】
+• 營業收入：${rev} 萬元
+• 帳面淨利：${profit} 萬元（淨利率 ${margin.toFixed(1)}%）
+• 應收帳款：${ar} 萬元（佔營收 ${arRatio.toFixed(0)}%）
+• 期末庫存：${inv} 萬元（佔營收 ${invRatio.toFixed(0)}%）
+• 現金積壓總額：${cashTrap} 萬元（佔營收 ${trapRatio.toFixed(0)}%）
+
+【診斷結論】
+- 現金流狀態：${trapRatio > 60 ? '紅燈警示（積壓過高，建議優先催收與去化庫存）' : '綠燈健康（周轉效率良好）'}
+- 獲利能力：${margin < 8 ? '黃燈留意（淨利率偏薄，需防範成本波動）' : '綠燈穩健（具成本防禦力）'}
+
+【下週例會行動重點】
+1. 業務確認前 5 大逾期應收帳款預計入帳日。
+2. 倉管盤點超過 90 天呆滯庫存並擬定去化方案。
+3. ${margin < 8 ? '檢視前三高變動成本項目，評估調價或採購優化。' : '確認未來 60 天固定支出與帳上安全現金水位。'}`;
+
+      // Show result section & smooth scroll
+      const resultSection = document.getElementById('result-section');
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Render Chart.js Bar Chart
+    function renderChart(profit, cashTrap, ar, inv) {
+      const ctx = document.getElementById('comparisonChart').getContext('2d');
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['帳面淨利', '鎖住現金總額\n(應收+庫存)'],
+          datasets: [{
+            label: '金額 (萬元)',
+            data: [profit, cashTrap],
+            backgroundColor: [
+              '#2563eb', // Blue for profit
+              cashTrap > profit ? '#ef4444' : '#10b981' // Red if cash trap > profit else green
+            ],
+            borderRadius: 10,
+            barThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (context) => {
+                  const val = context.raw;
+                  if (context.dataIndex === 1) {
+                    return `${val} 萬元（應收 ${ar} 萬 + 庫存 ${inv} 萬）`;
+                  }
+                  return `${val} 萬元`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 12 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 12, weight: 'bold' } }
+            }
+          }
+        }
+      });
+    }
+
+    // 6. Copy Summary to Clipboard (using execCommand for compatibility)
+    function copySummary() {
+      if (!latestSummaryText) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = latestSummaryText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製摘要文字，可直接貼上給老闆或銀行', '📋');
+      } catch (err) {
+        showToast('複製失敗，請手動選取內容', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 7. Early Bird Modal Logic
+    function openModal() {
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      if (hasReserved) {
+        document.getElementById('modal-form-view').classList.add('hidden');
+        document.getElementById('modal-success-view').classList.remove('hidden');
+      } else {
+        document.getElementById('modal-form-view').classList.remove('hidden');
+        document.getElementById('modal-success-view').classList.add('hidden');
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    // Close modal on outside click
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    function submitEarlyBird(e) {
+      e.preventDefault();
+      if (!hasReserved && reservedCount < targetCount) {
+        reservedCount += 1;
+        hasReserved = true;
+        updateProgressUI();
+      }
+      document.getElementById('modal-form-view').classList.add('hidden');
+      document.getElementById('modal-success-view').classList.remove('hidden');
+      showToast('早鳥預約成功！已更新剩餘名額', '🎉');
+    }
+
+    function updateProgressUI() {
+      const percent = Math.min((reservedCount / targetCount) * 100, 100);
+      document.getElementById('progress-count').textContent = reservedCount;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+      document.getElementById('nav-remaining').textContent = Math.max(targetCount - reservedCount, 0);
+    }
+
+    // 8. Toast Helper
+    let toastTimer = null;
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
